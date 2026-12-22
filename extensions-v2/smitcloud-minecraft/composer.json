@@ -1,0 +1,11 @@
+{
+    "description": "Unified Minecraft Control Center: Modrinth plugins & mods, server.properties visual editor, MOTD Studio, Aikar JVM Optimizer, and Crash Doctor",
+    "autoload": {
+        "psr-4": {
+            "SmitcloudMinecraft\\": "src/"
+        }
+    },
+    "config": {
+        "autoloader-suffix": "SmitcloudMinecraftExtension"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "smitcloud-minecraft",
+    "name": "SmitCloud Minecraft Hub",
+    "version": "2.0.0",
+    "requires": {
+        "panel": "^2.0.0",
+        "sdk": ">=2.0.0 <3.0",
+        "php": "^8.3"
+    },
+    "description": "Unified Minecraft Control Center: Modrinth 1-click plugins/mods/datapacks, server.properties visual editor, live MOTD Studio, Quick Commands, and Crash Doctor.",
+    "author": "SmitroniX",
+    "icon": "box",
+    "provider": "SmitcloudMinecraft\\SmitcloudMinecraftProvider",
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "prefix": "scmc",
+        "screens": [
+            {
+                "id": "main",
+                "area": "server",
+                "path": "minecraft-hub",
+                "nav": {
+                    "label": "Minecraft Hub",
+                    "icon": "box"
+                }
+            }
+        ]
+    }
+}

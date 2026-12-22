@@ -1,0 +1,129 @@
+/*
+ * SmitCloud Obsidian v2.0 Theme for Pterodactyl Panel 2.0
+ */
+@import '@pterodactyl/sdk/theme-entry.css';
+
+:root {
+    --primary: var(--smitcloud-obsidian-accent, #0ea5e9);
+    --primary-foreground: #f8fafc;
+    --accent: color-mix(in oklab, var(--primary) 85%, #38bdf8);
+    --accent-foreground: #f8fafc;
+    --ring: color-mix(in oklab, var(--primary) 65%, transparent);
+    --layout-content-width: 80rem;
+    --theme-color: #060911;
+    --selection: color-mix(in oklab, var(--primary) 28%, transparent);
+}
+
+/* Dark Obsidian Scheme (default) */
+.dark {
+    --color-scheme: dark;
+    --background: #060911;
+    --foreground: #e2e8f0;
+    --card: #0c1220;
+    --card-foreground: #f1f5f9;
+    --popover: #111a2e;
+    --popover-foreground: #f8fafc;
+    --secondary: #152036;
+    --secondary-foreground: #e2e8f0;
+    --muted: #0f172a;
+    --muted-foreground: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --input: rgba(148, 163, 184, 0.22);
+    --input-border: rgba(148, 163, 184, 0.22);
+    --sunken: #050810;
+
+    --destructive: #f43f5e;
+    --destructive-foreground: #ffffff;
+    --success: #10b981;
+    --success-foreground: #052e16;
+    --warning: #f59e0b;
+    --warning-foreground: #090e1a;
+    --caution: #f97316;
+    --caution-foreground: #ffffff;
+
+    --chart-1: #38bdf8;
+    --chart-2: #f59e0b;
+    --chart-3: var(--primary);
+    --chart-4: #10b981;
+    --chart-5: #f43f5e;
+
+    --sidebar: #090e1a;
+    --sidebar-foreground: #e2e8f0;
+    --sidebar-accent: #111a2e;
+    --sidebar-accent-foreground: #38bdf8;
+    --sidebar-border: rgba(148, 163, 184, 0.14);
+
+    /* Ghostty Console Palette */
+    --terminal-background: #050810;
+    --terminal-foreground: #e2e8f0;
+    --terminal-selection: rgba(56, 189, 248, 0.3);
+    --terminal-selection-foreground: #ffffff;
+    --terminal-ansi-black: #0f172a;
+    --terminal-ansi-red: #fb7185;
+    --terminal-ansi-green: #34d399;
+    --terminal-ansi-yellow: #fbbf24;
+    --terminal-ansi-blue: #60a5fa;
+    --terminal-ansi-magenta: #c084fc;
+    --terminal-ansi-cyan: #38bdf8;
+    --terminal-ansi-white: #f1f5f9;
+    --terminal-ansi-bright-black: #475569;
+    --terminal-ansi-bright-red: #f43f5e;
+    --terminal-ansi-bright-green: #10b981;
+    --terminal-ansi-bright-yellow: #f59e0b;
+    --terminal-ansi-bright-blue: #3b82f6;
+    --terminal-ansi-bright-magenta: #a855f7;
+    --terminal-ansi-bright-cyan: #0ea5e9;
+    --terminal-ansi-bright-white: #ffffff;
+
+    /* CodeMirror 6 Editor Palette */
+    --editor-background: #050810;
+    --editor-foreground: #e2e8f0;
+    --editor-caret: #38bdf8;
+    --editor-selection: rgba(56, 189, 248, 0.22);
+    --editor-border: rgba(148, 163, 184, 0.16);
+    --editor-active-line: #0c1220;
+    --editor-tooltip: #0f172a;
+    --editor-tooltip-border: rgba(56, 189, 248, 0.3);
+}
+
+/* Crisp Light Scheme */
+.light {
+    --color-scheme: light;
+    --theme-color: #f8fafc;
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #f1f5f9;
+    --popover-foreground: #0f172a;
+    --secondary: #e2e8f0;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #475569;
+    --border: #e2e8f0;
+    --input: #cbd5e1;
+    --input-border: #cbd5e1;
+    --sunken: #f1f5f9;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0f172a;
+    --sidebar-accent: #f1f5f9;
+    --sidebar-accent-foreground: var(--primary);
+    --sidebar-border: #e2e8f0;
+}
+
+/* Compact Density Mode */
+[data-smitcloud-obsidian-compact='true'] {
+    --spacing: 0.21rem;
+}
+
+/* Atmospheric Obsidian Backdrop */
+.dark [data-smitcloud-obsidian-layout] {
+    background-image:
+        radial-gradient(ellipse 72% 38% at 50% -10%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 72%),
+        radial-gradient(ellipse 40% 28% at 92% 96%, rgba(16, 185, 129, 0.06), transparent 65%);
+    background-attachment: fixed;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}

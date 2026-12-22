@@ -1,0 +1,55 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "smitcloud-obsidian",
+    "type": "theme",
+    "name": "SmitCloud Obsidian",
+    "version": "2.0.0",
+    "requires": {
+        "panel": "^2.0.0",
+        "sdk": ">=2.0.0 <3.0"
+    },
+    "description": "Precision obsidian dark glass UI theme with sky-blue accents, terminal & editor palette, and SmitCloud Hosting branding.",
+    "author": "SmitroniX",
+    "icon": "palette",
+    "ui": {
+        "entry": "dist/client.js"
+    },
+    "theme": {
+        "extends": "classic",
+        "stylesheet": "dist/theme.css",
+        "schemes": [
+            "dark",
+            "light"
+        ],
+        "settings": {
+            "accent": {
+                "type": "color",
+                "label": "Accent Color",
+                "default": "#0ea5e9",
+                "token": "--smitcloud-obsidian-accent"
+            },
+            "radius": {
+                "type": "number",
+                "label": "Corner Radius",
+                "default": 0.75,
+                "min": 0,
+                "max": 1.25,
+                "step": 0.125,
+                "unit": "rem",
+                "token": "--radius"
+            },
+            "compact": {
+                "type": "toggle",
+                "label": "Compact Density",
+                "default": false,
+                "attribute": "data-smitcloud-obsidian-compact"
+            },
+            "logo": {
+                "type": "image",
+                "label": "Brand Logo",
+                "help": "Optional custom logo shown in place of the panel name.",
+                "token": "--brand-logo"
+            }
+        }
+    }
+}
