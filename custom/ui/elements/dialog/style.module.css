@@ -1,0 +1,38 @@
+.container {
+    @apply flex min-h-full items-center justify-center p-4 text-center;
+}
+
+.panel {
+    @apply relative rounded-2xl max-w-xl w-full mx-auto shadow-2xl text-left overflow-hidden;
+    background: rgba(12, 18, 32, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    backdrop-filter: blur(24px);
+}
+
+.title {
+    @apply font-header text-lg font-semibold mb-1.5 text-neutral-50 pr-6;
+}
+
+.close_icon {
+    @apply w-4 h-4 group-hover:rotate-90 transition-transform duration-150;
+}
+
+.dialog_icon {
+    @apply flex items-center justify-center w-10 h-10 rounded-xl mr-4 flex-shrink-0;
+
+    &.danger {
+        @apply bg-rose-500/20 text-rose-400 border border-rose-500/30;
+    }
+
+    &.warning {
+        @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+    }
+
+    &.success {
+        @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+    }
+
+    &.info {
+        @apply bg-sky-500/20 text-sky-400 border border-sky-500/30;
+    }
+}

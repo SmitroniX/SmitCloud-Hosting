@@ -634,9 +634,23 @@ apply_smitcloud_customizations() {
         [[ -f "${CUSTOM_DIR}/branding/NavigationBar.tsx" ]] && cp -f "${CUSTOM_DIR}/branding/NavigationBar.tsx" /var/www/pterodactyl/resources/scripts/components/
         [[ -f "${CUSTOM_DIR}/branding/PageContentBlock.tsx" ]] && cp -f "${CUSTOM_DIR}/branding/PageContentBlock.tsx" /var/www/pterodactyl/resources/scripts/components/elements/
         [[ -f "${CUSTOM_DIR}/branding/wrapper.blade.php" ]] && cp -f "${CUSTOM_DIR}/branding/wrapper.blade.php" /var/www/pterodactyl/resources/views/templates/
+        [[ -f "${CUSTOM_DIR}/branding/admin.blade.php" ]] && cp -f "${CUSTOM_DIR}/branding/admin.blade.php" /var/www/pterodactyl/resources/views/layouts/
         [[ -f "${CUSTOM_DIR}/branding/nebula.css" ]] && cp -f "${CUSTOM_DIR}/branding/nebula.css" /var/www/pterodactyl/public/nebula.css
+        [[ -f "${CUSTOM_DIR}/branding/admin-nebula.css" ]] && cp -f "${CUSTOM_DIR}/branding/admin-nebula.css" /var/www/pterodactyl/public/admin-nebula.css
+        [[ -f "${CUSTOM_DIR}/branding/tailwind.config.js" ]] && cp -f "${CUSTOM_DIR}/branding/tailwind.config.js" /var/www/pterodactyl/tailwind.config.js
+        [[ -f "${CUSTOM_DIR}/branding/GlobalStylesheet.ts" ]] && cp -f "${CUSTOM_DIR}/branding/GlobalStylesheet.ts" /var/www/pterodactyl/resources/scripts/assets/css/
         [[ -f "${CUSTOM_DIR}/console/Console.tsx" ]] && cp -f "${CUSTOM_DIR}/console/Console.tsx" /var/www/pterodactyl/resources/scripts/components/server/console/
+        [[ -f "${CUSTOM_DIR}/console/ServerConsoleContainer.tsx" ]] && cp -f "${CUSTOM_DIR}/console/ServerConsoleContainer.tsx" /var/www/pterodactyl/resources/scripts/components/server/console/
+        [[ -f "${CUSTOM_DIR}/console/PowerButtons.tsx" ]] && cp -f "${CUSTOM_DIR}/console/PowerButtons.tsx" /var/www/pterodactyl/resources/scripts/components/server/console/
+        [[ -f "${CUSTOM_DIR}/console/ChartBlock.tsx" ]] && cp -f "${CUSTOM_DIR}/console/ChartBlock.tsx" /var/www/pterodactyl/resources/scripts/components/server/console/
+        [[ -f "${CUSTOM_DIR}/console/chart.ts" ]] && cp -f "${CUSTOM_DIR}/console/chart.ts" /var/www/pterodactyl/resources/scripts/components/server/console/
         [[ -f "${CUSTOM_DIR}/console/style.module.css" ]] && cp -f "${CUSTOM_DIR}/console/style.module.css" /var/www/pterodactyl/resources/scripts/components/server/console/
+        if [[ -d "${CUSTOM_DIR}/ui" ]]; then
+            cp -rf "${CUSTOM_DIR}/ui/elements/"* /var/www/pterodactyl/resources/scripts/components/elements/
+            cp -rf "${CUSTOM_DIR}/ui/dashboard/"* /var/www/pterodactyl/resources/scripts/components/dashboard/
+            [[ -f "${CUSTOM_DIR}/ui/MessageBox.tsx" ]] && cp -f "${CUSTOM_DIR}/ui/MessageBox.tsx" /var/www/pterodactyl/resources/scripts/components/
+            [[ -f "${CUSTOM_DIR}/ui/files/style.module.css" ]] && cp -f "${CUSTOM_DIR}/ui/files/style.module.css" /var/www/pterodactyl/resources/scripts/components/server/files/
+        fi
         [[ -f "${CUSTOM_DIR}/plugins/XtermScrollDownHelperAddon.ts" ]] && cp -f "${CUSTOM_DIR}/plugins/XtermScrollDownHelperAddon.ts" /var/www/pterodactyl/resources/scripts/plugins/
         [[ -f "${CUSTOM_DIR}/network/NetworkContainer.tsx" ]] && cp -f "${CUSTOM_DIR}/network/NetworkContainer.tsx" /var/www/pterodactyl/resources/scripts/components/server/network/
         [[ -f "${CUSTOM_DIR}/network/AllocationRow.tsx" ]] && cp -f "${CUSTOM_DIR}/network/AllocationRow.tsx" /var/www/pterodactyl/resources/scripts/components/server/network/
@@ -704,8 +718,16 @@ apply_smitcloud_customizations() {
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/NavigationBar.tsx "${REPO_RAW}/custom/branding/NavigationBar.tsx" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/elements/PageContentBlock.tsx "${REPO_RAW}/custom/branding/PageContentBlock.tsx" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/views/templates/wrapper.blade.php "${REPO_RAW}/custom/branding/wrapper.blade.php" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/views/layouts/admin.blade.php "${REPO_RAW}/custom/branding/admin.blade.php" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/public/nebula.css "${REPO_RAW}/custom/branding/nebula.css" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/public/admin-nebula.css "${REPO_RAW}/custom/branding/admin-nebula.css" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/tailwind.config.js "${REPO_RAW}/custom/branding/tailwind.config.js" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/assets/css/GlobalStylesheet.ts "${REPO_RAW}/custom/branding/GlobalStylesheet.ts" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/Console.tsx "${REPO_RAW}/custom/console/Console.tsx" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/ServerConsoleContainer.tsx "${REPO_RAW}/custom/console/ServerConsoleContainer.tsx" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/PowerButtons.tsx "${REPO_RAW}/custom/console/PowerButtons.tsx" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/ChartBlock.tsx "${REPO_RAW}/custom/console/ChartBlock.tsx" || true
+        curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/chart.ts "${REPO_RAW}/custom/console/chart.ts" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/style.module.css "${REPO_RAW}/custom/console/style.module.css" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/components/server/console/StatBlock.tsx "${REPO_RAW}/custom/console/StatBlock.tsx" || true
         curl -sSL --connect-timeout 10 -o /var/www/pterodactyl/resources/scripts/plugins/XtermScrollDownHelperAddon.ts "${REPO_RAW}/custom/plugins/XtermScrollDownHelperAddon.ts" || true

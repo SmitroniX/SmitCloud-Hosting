@@ -1,0 +1,80 @@
+.button {
+    @apply px-4 py-2 inline-flex items-center justify-center gap-2;
+    @apply rounded-lg text-sm font-semibold transition-all duration-150 border;
+    @apply focus:ring-2 focus:ring-offset-2 focus:ring-offset-black focus:ring-opacity-60;
+
+    /* Sizing Controls */
+    &.small {
+        @apply px-3 py-0 h-8 font-medium text-xs focus:ring-2;
+    }
+
+    &.large {
+        @apply px-5 py-3 text-sm;
+    }
+
+    &.secondary {
+        @apply text-neutral-200 bg-neutral-900/60 border-neutral-700;
+
+        &:disabled {
+            background: transparent !important;
+        }
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+
+    &:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    &.square {
+        @apply p-0 w-10 h-10;
+
+        &.small {
+            @apply w-8 h-8;
+        }
+    }
+}
+
+.primary {
+    @apply bg-sky-600 border-sky-400/40 text-white shadow-sm;
+    @apply hover:bg-sky-500 active:bg-sky-600 focus:ring-sky-400;
+
+    &.secondary {
+        @apply bg-sky-500/10 border-sky-500/30 text-sky-300;
+        @apply hover:bg-sky-500/20 hover:border-sky-400/50 hover:text-sky-200;
+    }
+
+    &:disabled {
+        @apply bg-sky-600/50 text-sky-100/70;
+    }
+}
+
+.text {
+    @apply bg-neutral-800/90 border-neutral-700 text-neutral-100;
+    @apply hover:bg-neutral-700 hover:border-neutral-600 active:bg-neutral-700 focus:ring-neutral-400;
+
+    &.secondary {
+        @apply bg-transparent border-neutral-700/80 text-neutral-300;
+        @apply hover:bg-neutral-800/80 hover:text-white;
+    }
+
+    &:disabled {
+        @apply bg-neutral-800/50 text-neutral-400;
+    }
+}
+
+.danger {
+    @apply bg-rose-600 border-rose-400/40 text-white shadow-sm;
+    @apply hover:bg-rose-500 active:bg-rose-600 focus:ring-rose-400;
+
+    &.secondary {
+        @apply bg-rose-500/10 border-rose-500/35 text-rose-300;
+        @apply hover:bg-rose-500/20 hover:border-rose-400/60 hover:text-rose-200;
+    }
+
+    &:disabled {
+        @apply bg-rose-600/50 text-rose-100/70;
+    }
+}

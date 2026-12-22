@@ -10,88 +10,81 @@ type Props = React.DetailedHTMLProps<React.FormHTMLAttributes<HTMLFormElement>, 
 };
 
 const Container = styled.div`
+    ${tw`w-full px-4 mx-auto`};
+
     ${breakpoint('sm')`
-        ${tw`w-4/5 mx-auto`}
+        max-width: 480px;
     `};
 
     ${breakpoint('md')`
-        ${tw`p-10`}
-    `};
-
-    ${breakpoint('lg')`
-        ${tw`w-3/5`}
-    `};
-
-    ${breakpoint('xl')`
-        ${tw`w-full`}
-        max-width: 700px;
+        max-width: 740px;
+        ${tw`py-8`}
     `};
 `;
 
 export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => (
     <Container>
         {title && (
-            <h2 css={tw`text-3xl text-center text-white font-bold tracking-tight py-4`}>
-                {title}
-            </h2>
+            <h1 css={tw`text-2xl sm:text-3xl text-center text-neutral-50 font-bold tracking-tight mb-5`}>{title}</h1>
         )}
-        <FlashMessageRender css={tw`mb-3 px-1`} />
+        <FlashMessageRender css={tw`mb-4`} />
         <Form {...props} ref={ref}>
-            <div className={'nebula-auth-card'} css={tw`md:flex w-full p-6 md:p-8 mx-1 items-center`}>
-                <div css={tw`flex-none select-none mb-6 md:mb-0 md:w-64 text-center md:border-r md:border-white/10 md:pr-6`}>
-                    <div css={tw`flex flex-col items-center justify-center px-2`}>
-                        <div css={tw`relative mb-3`}>
-                            <div
-                                css={tw`absolute -inset-1 rounded-full bg-cyan-500 opacity-20 blur-md`}
-                            />
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#38bdf8"
-                                strokeWidth="1.75"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                css={tw`relative w-16 h-16`}
-                            >
-                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                            </svg>
-                        </div>
-                        <h1
-                            css={tw`text-2xl font-extrabold tracking-tight text-white`}
+            <div className={'sc-auth-card'} css={tw`md:flex w-full p-6 sm:p-8 items-center gap-6`}>
+                <div
+                    css={tw`flex-none select-none pb-6 mb-6 md:pb-0 md:mb-0 md:w-60 text-center border-b md:border-b-0 md:border-r md:pr-6`}
+                    style={{ borderColor: 'rgba(148, 163, 184, 0.14)' }}
+                >
+                    <div css={tw`flex flex-col items-center justify-center`}>
+                        <div
+                            css={tw`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border`}
                             style={{
-                                background: 'linear-gradient(135deg, #ffffff 40%, #38bdf8 100%)',
-                                WebkitBackgroundClip: 'text',
-                                WebkitTextFillColor: 'transparent',
+                                background: 'rgba(14, 165, 233, 0.12)',
+                                borderColor: 'rgba(56, 189, 248, 0.35)',
+                                boxShadow: '0 0 32px -8px rgba(56, 189, 248, 0.45)',
                             }}
                         >
-                            SmitCloud
-                        </h1>
-                        <div css={tw`flex items-center gap-1.5 mt-1`}>
-                            <span css={tw`text-xs uppercase tracking-widest text-cyan-400 font-bold`}>
-                                Hosting
-                            </span>
-                            <span css={tw`inline-block w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse`} />
-                            <span css={tw`text-[10px] text-neutral-400 uppercase tracking-wider font-semibold`}>
-                                Nebula
-                            </span>
+                            <svg
+                                xmlns={'http://www.w3.org/2000/svg'}
+                                viewBox={'0 0 24 24'}
+                                fill={'none'}
+                                stroke={'#38bdf8'}
+                                strokeWidth={'1.85'}
+                                strokeLinecap={'round'}
+                                strokeLinejoin={'round'}
+                                css={tw`w-9 h-9`}
+                                aria-hidden={'true'}
+                            >
+                                <path d={'M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z'} />
+                            </svg>
+                        </div>
+                        <p css={tw`text-xl font-extrabold tracking-tight text-neutral-50`}>SmitCloud</p>
+                        <p css={tw`text-xs text-neutral-400 mt-1`}>Cloud &amp; Game Server Control Plane</p>
+                        <div
+                            className={'mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-400 border'}
+                            style={{
+                                background: 'rgba(16, 185, 129, 0.1)',
+                                borderColor: 'rgba(16, 185, 129, 0.25)',
+                            }}
+                        >
+                            <span className={'inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 sc-pulse-online'} />
+                            Systems Operational
                         </div>
                     </div>
                 </div>
-                <div css={tw`flex-1 md:pl-6`}>{props.children}</div>
+                <div css={tw`flex-1 min-w-0`}>{props.children}</div>
             </div>
         </Form>
-        <p css={tw`text-center text-neutral-400 text-xs mt-6`}>
+        <p css={tw`text-center text-neutral-500 text-xs mt-6`}>
             &copy; {new Date().getFullYear()}&nbsp;
             <a
                 rel={'noopener nofollow noreferrer'}
-                href={'https://smitronix.dev'}
+                href={'https://smitronix.tech'}
                 target={'_blank'}
-                css={tw`no-underline text-cyan-400 hover:text-cyan-300 font-medium transition-colors`}
+                css={tw`no-underline text-sky-400 hover:text-sky-300 font-medium transition-colors`}
             >
                 SmitCloud Hosting
             </a>
-            &nbsp;&bull;&nbsp;Powered by Pterodactyl
+            &nbsp;&bull;&nbsp;Powered by Pterodactyl&reg;
         </p>
     </Container>
 ));

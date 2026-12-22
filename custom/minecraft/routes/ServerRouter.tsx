@@ -15,7 +15,7 @@ import SubNavigation from '@/components/elements/SubNavigation';
 import InstallListener from '@/components/server/InstallListener';
 import ErrorBoundary from '@/components/elements/ErrorBoundary';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
+import { faCube, faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
 import { useLocation } from 'react-router';
 import ConflictStateRenderer from '@/components/server/ConflictStateRenderer';
 import PermissionRoute from '@/components/elements/PermissionRoute';
@@ -66,31 +66,31 @@ export default () => {
     const [subnavCategory, setSubnavCategory] = useState<'all' | 'software' | 'config' | 'community' | 'diagnostics'>('all');
 
     const minecraftSubRoutes = [
-        { path: '/minecraft', name: '🏠 Overview', category: 'all', permission: null, exact: true },
+        { path: '/minecraft', name: 'Overview', category: 'all', permission: null, exact: true },
         // Software & Content
-        { path: '/minecraft/version', name: '⚡ Software & Version', category: 'software', permission: 'file.*' },
-        { path: '/minecraft/plugins', name: '🔌 Plugins', category: 'software', permission: 'file.*' },
-        { path: '/minecraft/mods', name: '📦 Mods', category: 'software', permission: 'file.*' },
-        { path: '/minecraft/modpacks', name: '🎁 Modpacks', category: 'software', permission: 'file.*' },
-        { path: '/minecraft/datapacks', name: '🔮 Datapacks', category: 'software', permission: 'file.*' },
-        { path: '/minecraft/worlds', name: '🗺️ Worlds & Maps', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/version', name: 'Software & Version', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/plugins', name: 'Plugins', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/mods', name: 'Mods', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/modpacks', name: 'Modpacks', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/datapacks', name: 'Datapacks', category: 'software', permission: 'file.*' },
+        { path: '/minecraft/worlds', name: 'Worlds & Maps', category: 'software', permission: 'file.*' },
         // Config & Networking
-        { path: '/minecraft/properties', name: '⚙️ Server Properties', category: 'config', permission: 'file.*' },
-        { path: '/minecraft/motd', name: '🎨 MOTD & Icon', category: 'config', permission: 'file.*' },
-        { path: '/minecraft/domain', name: '🌐 Custom Domains', category: 'config', permission: 'allocation.*' },
-        { path: '/minecraft/geyser', name: '🎮 Bedrock Crossplay', category: 'config', permission: 'file.*' },
-        { path: '/minecraft/auth', name: '🔐 Hybrid Auth', category: 'config', permission: 'file.*' },
-        { path: '/minecraft/map', name: '🗺️ 3D Map', category: 'config', permission: 'file.*' },
+        { path: '/minecraft/properties', name: 'Properties', category: 'config', permission: 'file.*' },
+        { path: '/minecraft/motd', name: 'MOTD & Icon', category: 'config', permission: 'file.*' },
+        { path: '/minecraft/domain', name: 'Domains', category: 'config', permission: 'allocation.*' },
+        { path: '/minecraft/geyser', name: 'Bedrock Crossplay', category: 'config', permission: 'file.*' },
+        { path: '/minecraft/auth', name: 'Hybrid Auth', category: 'config', permission: 'file.*' },
+        { path: '/minecraft/map', name: '3D Map', category: 'config', permission: 'file.*' },
         // Players & Community
-        { path: '/minecraft/roles', name: '👑 Roles & TabList', category: 'community', permission: 'file.*' },
-        { path: '/minecraft/players', name: '👥 Players', category: 'community', permission: 'file.*' },
-        { path: '/minecraft/moderation', name: '🛡️ Moderation', category: 'community', permission: 'file.*' },
-        { path: '/minecraft/discord', name: '💬 Discord', category: 'community', permission: 'file.*' },
+        { path: '/minecraft/roles', name: 'Roles & TabList', category: 'community', permission: 'file.*' },
+        { path: '/minecraft/players', name: 'Players', category: 'community', permission: 'file.*' },
+        { path: '/minecraft/moderation', name: 'Moderation', category: 'community', permission: 'file.*' },
+        { path: '/minecraft/discord', name: 'Discord', category: 'community', permission: 'file.*' },
         // Diagnostics & Performance
-        { path: '/minecraft/health', name: '📊 Health & TPS', category: 'diagnostics', permission: null },
-        { path: '/minecraft/doctor', name: '🩺 Crash Doctor', category: 'diagnostics', permission: 'file.*' },
-        { path: '/minecraft/optimizer', name: '⚡ Optimizer', category: 'diagnostics', permission: 'file.*' },
-        { path: '/minecraft/ddos', name: '🛡️ DDoS Shield', category: 'diagnostics', permission: 'file.*' },
+        { path: '/minecraft/health', name: 'Health & TPS', category: 'diagnostics', permission: null },
+        { path: '/minecraft/doctor', name: 'Crash Doctor', category: 'diagnostics', permission: 'file.*' },
+        { path: '/minecraft/optimizer', name: 'Optimizer', category: 'diagnostics', permission: 'file.*' },
+        { path: '/minecraft/ddos', name: 'DDoS Shield', category: 'diagnostics', permission: 'file.*' },
     ];
 
     const coreRoutes = routes.server.filter((route) => !!route.name && !route.path.startsWith('/minecraft'));
@@ -110,7 +110,7 @@ export default () => {
             ) : (
                 <>
                     <CSSTransition timeout={150} classNames={'fade'} appear in>
-                        <SubNavigation>
+                        <SubNavigation aria-label={'Server navigation'}>
                             <div>
                                 {preStartupRoutes.map((route) =>
                                     route.permission ? (
@@ -131,7 +131,8 @@ export default () => {
                                     isActive={() => isMinecraftActive}
                                     className={isMinecraftActive ? 'active' : ''}
                                 >
-                                    🎮 Minecraft Hub
+                                    <FontAwesomeIcon icon={faCube} className={'mr-1.5 text-xs text-sky-400'} />
+                                    Minecraft Hub
                                 </NavLink>
 
                                 {postStartupRoutes.map((route) =>
@@ -150,8 +151,13 @@ export default () => {
 
                                 {rootAdmin && (
                                     // eslint-disable-next-line react/jsx-no-target-blank
-                                    <a href={`/admin/servers/view/${serverId}`} target={'_blank'}>
-                                        <FontAwesomeIcon icon={faExternalLinkAlt} />
+                                    <a
+                                        href={`/admin/servers/view/${serverId}`}
+                                        target={'_blank'}
+                                        title={'Open in Admin Panel'}
+                                        aria-label={'Open in Admin Panel'}
+                                    >
+                                        <FontAwesomeIcon icon={faExternalLinkAlt} className={'text-xs'} />
                                     </a>
                                 )}
                             </div>
@@ -159,25 +165,27 @@ export default () => {
                     </CSSTransition>
 
                     {isMinecraftActive && (
-                        <div className={'w-full bg-[#080d1a] border-b border-cyan-500/20 shadow-md select-none py-2 px-3 sm:px-6 overflow-x-auto scrollbar-none'}>
-                            <div className={'flex items-center gap-1.5 sm:gap-2 mx-auto max-w-[1280px] min-w-max'}>
-                                {/* Category Filter Buttons */}
-                                <div className={'flex items-center gap-1 p-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] font-bold mr-2'}>
+                        <nav
+                            aria-label={'Minecraft tools navigation'}
+                            className={'w-full bg-[#070b14]/90 border-b border-neutral-800/80 select-none py-2 px-3 sm:px-5 overflow-x-auto no-scrollbar backdrop-blur-md'}
+                        >
+                            <div className={'flex items-center gap-1.5 mx-auto max-w-[1280px] min-w-max'}>
+                                <div className={'flex items-center gap-1 p-0.5 rounded-lg bg-[#0c1220] border border-neutral-800 text-[11px] font-semibold mr-2'}>
                                     {[
                                         { id: 'all', label: 'All' },
-                                        { id: 'software', label: '⚡ Software' },
-                                        { id: 'config', label: '⚙️ Config' },
-                                        { id: 'community', label: '👥 Community' },
-                                        { id: 'diagnostics', label: '🛡️ Health' },
+                                        { id: 'software', label: 'Software' },
+                                        { id: 'config', label: 'Config' },
+                                        { id: 'community', label: 'Community' },
+                                        { id: 'diagnostics', label: 'Diagnostics' },
                                     ].map((cat) => (
                                         <button
                                             key={cat.id}
                                             type={'button'}
                                             onClick={() => setSubnavCategory(cat.id as any)}
-                                            className={`px-2 py-0.5 rounded transition ${
+                                            className={`px-2.5 py-1 rounded-md transition-colors ${
                                                 subnavCategory === cat.id
-                                                    ? 'bg-cyan-500 text-black font-extrabold shadow'
-                                                    : 'text-neutral-400 hover:text-white'
+                                                    ? 'bg-sky-500 text-neutral-950 font-bold'
+                                                    : 'text-neutral-400 hover:text-neutral-100'
                                             }`}
                                         >
                                             {cat.label}
@@ -197,10 +205,10 @@ export default () => {
                                                 key={subRoute.path}
                                                 to={to(subRoute.path, true)}
                                                 exact={subRoute.exact}
-                                                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
+                                                className={`flex items-center px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap border ${
                                                     isSubActive
-                                                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-neutral-950 font-bold shadow-[0_0_12px_rgba(6,182,212,0.4)]'
-                                                        : 'text-neutral-300 hover:text-white hover:bg-neutral-800/80 border border-transparent'
+                                                        ? 'bg-sky-500/15 text-sky-300 border-sky-500/35 font-semibold'
+                                                        : 'text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800/70 border-transparent'
                                                 }`}
                                             >
                                                 {subRoute.name}
@@ -216,7 +224,7 @@ export default () => {
                                         );
                                     })}
                             </div>
-                        </div>
+                        </nav>
                     )}
                     <InstallListener />
                     <TransferListener />

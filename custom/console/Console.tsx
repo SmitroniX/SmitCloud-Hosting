@@ -9,38 +9,44 @@ import { ScrollDownHelperAddon } from '@/plugins/XtermScrollDownHelperAddon';
 import SpinnerOverlay from '@/components/elements/SpinnerOverlay';
 import { ServerContext } from '@/state/server';
 import { usePermissions } from '@/plugins/usePermissions';
-import { theme as th } from 'twin.macro';
 import useEventListener from '@/plugins/useEventListener';
 import { debounce } from 'debounce';
 import { usePersistedState } from '@/plugins/usePersistedState';
 import { SocketEvent, SocketRequest } from '@/components/server/events';
 import classNames from 'classnames';
-import { ChevronDoubleRightIcon, LightningBoltIcon, PaperAirplaneIcon, SearchIcon, TerminalIcon, TrashIcon } from '@heroicons/react/solid';
+import {
+    ChevronDoubleRightIcon,
+    LightningBoltIcon,
+    PaperAirplaneIcon,
+    SearchIcon,
+    TerminalIcon,
+    TrashIcon,
+} from '@heroicons/react/solid';
 
 import 'xterm/css/xterm.css';
 import styles from './style.module.css';
 
 const theme = {
-    background: '#05070d',
+    background: '#050810',
     cursor: '#38bdf8',
-    cursorAccent: '#05070d',
+    cursorAccent: '#050810',
     black: '#0f172a',
-    red: '#f87171',
-    green: '#4ade80',
-    yellow: '#facc15',
+    red: '#fb7185',
+    green: '#34d399',
+    yellow: '#fbbf24',
     blue: '#60a5fa',
     magenta: '#c084fc',
     cyan: '#38bdf8',
     white: '#f1f5f9',
     brightBlack: '#475569',
-    brightRed: '#ef4444',
-    brightGreen: '#22c55e',
-    brightYellow: '#eab308',
+    brightRed: '#f43f5e',
+    brightGreen: '#10b981',
+    brightYellow: '#f59e0b',
     brightBlue: '#3b82f6',
     brightMagenta: '#a855f7',
-    brightCyan: '#06b6d4',
+    brightCyan: '#0ea5e9',
     brightWhite: '#ffffff',
-    selection: 'rgba(56, 189, 248, 0.3)',
+    selection: 'rgba(56, 189, 248, 0.28)',
 };
 
 const terminalProps: ITerminalOptions = {
@@ -49,7 +55,7 @@ const terminalProps: ITerminalOptions = {
     allowTransparency: true,
     fontSize: 12,
     fontFamily: '"JetBrains Mono", Menlo, Monaco, Consolas, monospace',
-    lineHeight: 1.25,
+    lineHeight: 1.3,
     rows: 30,
     scrollback: 5000,
     scrollSensitivity: 1,
@@ -57,7 +63,7 @@ const terminalProps: ITerminalOptions = {
 };
 
 export default () => {
-    const TERMINAL_PRELUDE = '\u001b[1m\u001b[33mcontainer@pterodactyl~ \u001b[0m';
+    const TERMINAL_PRELUDE = '\u001b[1m\u001b[36mcontainer@smitcloud~ \u001b[0m';
     const ref = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -74,11 +80,21 @@ export default () => {
     const isTransferring = ServerContext.useStoreState((state) => state.server.data!.isTransferring);
     const [history, setHistory] = usePersistedState<string[]>(`${serverId}:command_history`, []);
     const [historyIndex, setHistoryIndex] = useState(-1);
-    // SearchBarAddon has hardcoded z-index: 999 :(
+    const [fontSize, setFontSize] = usePersistedState<number>('console_font_size', 12);
+
     const zIndex = `
     .xterm-search-bar__addon {
         z-index: 20;
     }`;
+
+    useEffect(() => {
+        if (terminal.element) {
+            terminal.setOption('fontSize', fontSize);
+            try {
+                fitAddon.fit();
+            } catch (e) {}
+        }
+    }, [fontSize, terminal, fitAddon]);
 
     const handleClear = () => {
         terminal.clear();
@@ -90,8 +106,12 @@ export default () => {
         } catch (e) {}
     };
 
+    const cycleFontSize = () => {
+        setFontSize((prev) => (prev === 12 ? 14 : prev === 14 ? 11 : 12));
+    };
+
     const sendCommand = (cmd?: string) => {
-        const command = cmd !== undefined ? cmd : (inputRef.current?.value || '');
+        const command = cmd !== undefined ? cmd : inputRef.current?.value || '';
         if (command.trim().length > 0) {
             setHistory((prevHistory) => [command, ...prevHistory!].slice(0, 32));
             setHistoryIndex(-1);
@@ -108,7 +128,6 @@ export default () => {
 
     const handleTransferStatus = (status: string) => {
         switch (status) {
-            // Sent by either the source or target node if a failure occurs.
             case 'failure':
                 terminal.writeln(TERMINAL_PRELUDE + 'Transfer has failed.\u001b[0m');
                 return;
@@ -129,9 +148,6 @@ export default () => {
 
             setHistoryIndex(newIndex);
             e.currentTarget.value = history![newIndex] || '';
-
-            // By default up arrow will also bring the cursor to the start of the line,
-            // so we'll preventDefault to keep it at the end.
             e.preventDefault();
         }
 
@@ -158,8 +174,7 @@ export default () => {
             terminal.loadAddon(scrollDownHelperAddon);
 
             terminal.open(ref.current);
-
-            // Activate Unicode 11 for proper emoji and special character width handling
+            terminal.setOption('fontSize', fontSize);
             terminal.unicode.activeVersion = '11';
 
             const termEl = terminal.element as HTMLElement | undefined;
@@ -176,7 +191,6 @@ export default () => {
 
             searchBar.addNewStyle(zIndex);
 
-            // Add support for capturing keys
             terminal.attachCustomKeyEventHandler((e: KeyboardEvent) => {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
                     document.execCommand('copy');
@@ -295,7 +309,6 @@ export default () => {
         };
 
         if (connected && instance) {
-            // Do not clear the console if the server is being transferred.
             if (!isTransferring) {
                 terminal.clear();
             }
@@ -320,30 +333,37 @@ export default () => {
             <SpinnerOverlay visible={!connected} size={'large'} />
 
             {/* Terminal Window Header Bar */}
-            <div className={'flex items-center justify-between px-3.5 sm:px-4 py-2.5 bg-[#0a0f1d] border-b border-cyan-500/20 text-xs select-none'}>
-                {/* Left: macOS window controls + Terminal branding */}
-                <div className={'flex items-center space-x-2'}>
-                    <div className={'flex items-center space-x-1.5 mr-1 sm:mr-2'}>
-                        <span className={'w-2.5 h-2.5 rounded-full bg-[#ef4444] shadow-[0_0_6px_rgba(239,68,68,0.6)] inline-block'} />
-                        <span className={'w-2.5 h-2.5 rounded-full bg-[#f59e0b] shadow-[0_0_6px_rgba(245,158,11,0.6)] inline-block'} />
-                        <span className={'w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_6px_rgba(16,185,129,0.6)] inline-block'} />
+            <div className={'flex items-center justify-between px-3.5 sm:px-4 py-2.5 bg-[#0b1120] border-b border-neutral-800/90 text-xs select-none'}>
+                <div className={'flex items-center space-x-2.5'}>
+                    <div className={'flex items-center space-x-1.5'} aria-hidden={'true'}>
+                        <span className={'w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block'} />
+                        <span className={'w-2.5 h-2.5 rounded-full bg-amber-400/80 inline-block'} />
+                        <span className={'w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block'} />
                     </div>
-                    <span className={'text-gray-400 font-mono text-[11px] sm:text-xs flex items-center gap-1.5'}>
-                        <TerminalIcon className={'w-3.5 h-3.5 text-cyan-400 inline'} />
-                        <span className={'hidden sm:inline text-gray-500'}>server@pterodactyl:</span>
-                        <span className={'text-cyan-300 font-semibold'}>~</span>
-                        <span className={'text-gray-300 font-mono'}>console</span>
+                    <span className={'text-neutral-400 font-mono text-[11px] sm:text-xs flex items-center gap-1.5'}>
+                        <TerminalIcon className={'w-3.5 h-3.5 text-sky-400 inline'} />
+                        <span className={'hidden sm:inline text-neutral-500'}>server@smitcloud:</span>
+                        <span className={'text-sky-300 font-semibold'}>~</span>
+                        <span className={'text-neutral-300 font-mono'}>console</span>
                     </span>
                 </div>
 
-                {/* Right: Actions + Live Status indicator */}
-                <div className={'flex items-center space-x-2'}>
+                <div className={'flex items-center space-x-1.5'}>
+                    <button
+                        type={'button'}
+                        onClick={cycleFontSize}
+                        title={`Console font size (${fontSize}px)`}
+                        aria-label={'Cycle console font size'}
+                        className={'text-neutral-400 hover:text-sky-300 px-1.5 py-0.5 rounded font-mono text-[11px] hover:bg-white/5 transition-colors'}
+                    >
+                        {fontSize}px
+                    </button>
                     <button
                         type={'button'}
                         onClick={handleSearch}
                         title={'Search in console (Ctrl+F)'}
                         aria-label={'Search in console'}
-                        className={'text-gray-400 hover:text-cyan-400 p-1 rounded hover:bg-white/5 transition-colors'}
+                        className={'text-neutral-400 hover:text-sky-400 p-1.5 rounded hover:bg-white/5 transition-colors'}
                     >
                         <SearchIcon className={'w-3.5 h-3.5'} />
                     </button>
@@ -352,22 +372,22 @@ export default () => {
                         onClick={handleClear}
                         title={'Clear console'}
                         aria-label={'Clear console'}
-                        className={'text-gray-400 hover:text-red-400 p-1 rounded hover:bg-white/5 transition-colors'}
+                        className={'text-neutral-400 hover:text-rose-400 p-1.5 rounded hover:bg-white/5 transition-colors'}
                     >
                         <TrashIcon className={'w-3.5 h-3.5'} />
                     </button>
                     <div
                         className={classNames(
-                            'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium border',
+                            'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium border ml-1',
                             connected
                                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                                : 'bg-red-500/10 text-red-400 border-red-500/30'
+                                : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                         )}
                     >
                         <span
                             className={classNames(
                                 'w-1.5 h-1.5 rounded-full',
-                                connected ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'
+                                connected ? 'bg-emerald-400 sc-pulse-online' : 'bg-rose-400'
                             )}
                         />
                         <span>{connected ? 'LIVE' : 'OFFLINE'}</span>
@@ -387,28 +407,28 @@ export default () => {
 
             {/* Quick Command Bar */}
             {canSendCommands && (
-                <div className={'flex items-center gap-1.5 px-3 py-1.5 bg-[#080d19] border-t border-cyan-500/15 overflow-x-auto no-scrollbar text-xs select-none'}>
-                    <span className={'text-[10px] font-mono text-cyan-400/80 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1 font-bold'}>
-                        <LightningBoltIcon className={'w-3 h-3 text-cyan-400'} /> Quick:
+                <div className={'flex items-center gap-1.5 px-3 py-2 bg-[#080d19] border-t border-neutral-800/80 overflow-x-auto no-scrollbar text-xs select-none'}>
+                    <span className={'text-[10px] font-mono text-sky-400 uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1 font-semibold'}>
+                        <LightningBoltIcon className={'w-3 h-3 text-sky-400'} /> Quick:
                     </span>
                     {[
-                        { label: '⚡ TPS', cmd: 'tps' },
-                        { label: '📊 Spark Health', cmd: 'spark healthreport' },
-                        { label: '☀️ Day', cmd: 'time set day' },
-                        { label: '🌙 Night', cmd: 'time set night' },
-                        { label: '🌧️ Clear Weather', cmd: 'weather clear' },
-                        { label: '⚔️ Survival', cmd: 'gamemode survival @a' },
-                        { label: '🎨 Creative', cmd: 'gamemode creative @p' },
-                        { label: '💾 Save All', cmd: 'save-all' },
-                        { label: '🔄 Reload', cmd: 'reload confirm' },
-                        { label: '👥 Players', cmd: 'list' },
+                        { label: 'TPS', cmd: 'tps' },
+                        { label: 'Spark Health', cmd: 'spark healthreport' },
+                        { label: 'Day', cmd: 'time set day' },
+                        { label: 'Night', cmd: 'time set night' },
+                        { label: 'Clear Weather', cmd: 'weather clear' },
+                        { label: 'Survival', cmd: 'gamemode survival @a' },
+                        { label: 'Creative', cmd: 'gamemode creative @p' },
+                        { label: 'Save All', cmd: 'save-all' },
+                        { label: 'Reload', cmd: 'reload confirm' },
+                        { label: 'Players', cmd: 'list' },
                     ].map((item) => (
                         <button
                             key={item.cmd}
                             type={'button'}
                             disabled={!instance || !connected}
                             onClick={() => sendCommand(item.cmd)}
-                            className={'shrink-0 px-2 py-0.5 rounded-md bg-white/5 hover:bg-cyan-500/20 text-gray-300 hover:text-cyan-300 border border-white/5 hover:border-cyan-500/30 text-[11px] font-mono transition-all duration-150 disabled:opacity-40 active:scale-95'}
+                            className={'shrink-0 px-2.5 py-1 rounded-md bg-neutral-900/90 hover:bg-sky-500/15 text-neutral-300 hover:text-sky-300 border border-neutral-800 hover:border-sky-500/35 text-[11px] font-mono transition-all duration-150 disabled:opacity-40 active:scale-95'}
                         >
                             {item.label}
                         </button>
@@ -418,16 +438,16 @@ export default () => {
 
             {/* Command Input Bar */}
             {canSendCommands && (
-                <div className={'relative w-full border-t border-cyan-500/20 bg-[#0a0f1d]'}>
-                    <div className={'absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-cyan-400 select-none z-10'}>
+                <div className={'relative w-full border-t border-neutral-800/90 bg-[#0b1120]'}>
+                    <div className={'absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-sky-400 select-none z-10'}>
                         <ChevronDoubleRightIcon className={'w-4 h-4'} />
                     </div>
                     <input
                         ref={inputRef}
                         className={classNames('peer', styles.command_input)}
                         type={'text'}
-                        placeholder={'Type a command...'}
-                        aria-label={'Console command input.'}
+                        placeholder={'Type a server command and press Enter...'}
+                        aria-label={'Console command input'}
                         disabled={!instance || !connected}
                         onKeyDown={handleCommandKeyDown}
                         autoCorrect={'off'}
@@ -440,12 +460,12 @@ export default () => {
                         disabled={!instance || !connected}
                         onClick={() => sendCommand()}
                         className={classNames(
-                            'absolute right-2.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg',
-                            'text-cyan-400 hover:text-white hover:bg-cyan-500/25 active:scale-95 transition-all duration-150',
+                            'absolute right-2.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-8 h-8 rounded-lg',
+                            'text-sky-400 hover:text-white hover:bg-sky-500/20 active:scale-95 transition-all duration-150',
                             'disabled:opacity-30 disabled:pointer-events-none'
                         )}
                     >
-                        <PaperAirplaneIcon className={'w-3.5 h-3.5 sm:w-4 sm:h-4 rotate-90'} />
+                        <PaperAirplaneIcon className={'w-4 h-4 rotate-90'} />
                     </button>
                 </div>
             )}

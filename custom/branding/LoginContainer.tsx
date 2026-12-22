@@ -10,6 +10,8 @@ import tw from 'twin.macro';
 import Button from '@/components/elements/Button';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 interface Values {
     username: string;
@@ -19,6 +21,7 @@ interface Values {
 const LoginContainer = ({ history }: RouteComponentProps) => {
     const ref = useRef<Reaptcha>(null);
     const [token, setToken] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const recaptcha = useStoreState((state) => state.settings.data?.recaptcha);
@@ -32,8 +35,6 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
     const onSubmit = (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes();
 
-        // If there is no token in the state yet, request the token and then abort this submit request
-        // since it will be re-submitted when the recaptcha data is returned by the component.
         if (recaptchaEnabled && !token) {
             ref.current!.execute().catch((error) => {
                 console.error(error);
@@ -76,14 +77,38 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
             })}
         >
             {({ isSubmitting, setSubmitting, submitForm }) => (
-                <LoginFormContainer title={'Login to Continue'} css={tw`w-full flex`}>
-                    <Field light type={'text'} label={'Username or Email'} name={'username'} disabled={isSubmitting} />
-                    <div css={tw`mt-6`}>
-                        <Field light type={'password'} label={'Password'} name={'password'} disabled={isSubmitting} />
+                <LoginFormContainer title={'Sign in to SmitCloud'} css={tw`w-full flex`}>
+                    <Field
+                        light
+                        type={'text'}
+                        label={'Username or Email'}
+                        name={'username'}
+                        autoComplete={'username'}
+                        disabled={isSubmitting}
+                    />
+                    <div css={tw`mt-5 relative`}>
+                        <Field
+                            light
+                            type={showPassword ? 'text' : 'password'}
+                            label={'Password'}
+                            name={'password'}
+                            autoComplete={'current-password'}
+                            disabled={isSubmitting}
+                        />
+                        <button
+                            type={'button'}
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            className={
+                                'absolute right-3 top-[34px] text-neutral-400 hover:text-sky-400 transition-colors p-1'
+                            }
+                        >
+                            <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className={'text-xs'} />
+                        </button>
                     </div>
                     <div css={tw`mt-6`}>
                         <Button type={'submit'} size={'xlarge'} isLoading={isSubmitting} disabled={isSubmitting}>
-                            Login
+                            Sign In
                         </Button>
                     </div>
                     {recaptchaEnabled && (
@@ -101,12 +126,12 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             }}
                         />
                     )}
-                    <div css={tw`mt-6 text-center`}>
+                    <div css={tw`mt-5 text-center`}>
                         <Link
                             to={'/auth/password'}
-                            css={tw`text-xs text-neutral-500 tracking-wide no-underline uppercase hover:text-neutral-600`}
+                            css={tw`text-xs text-neutral-400 tracking-wide no-underline font-medium hover:text-sky-400 transition-colors`}
                         >
-                            Forgot password?
+                            Forgot your password?
                         </Link>
                     </div>
                 </LoginFormContainer>
